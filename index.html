@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>امتحان نقط الضعف — مدخل إلى العلوم التربوية — شهد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#16273a; --ink2:#3d4d5f; --muted:#6b7a8a;
+  --line:#d9dee4; --line2:#e8ebef; --brand:#123a5e; --brand2:#1d5687; --soft:#eef4fa;
+  --ok:#166534; --okbg:#eefaf1; --no:#9f1239; --nobg:#fdf0f3; --amber:#8a5a00; --amberbg:#fdf6e7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:16px; line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:840px;margin:0 auto;padding:0 12px 80px}
+
+/* ===== exam header ===== */
+.exam-head{
+  background:var(--card); border:1px solid var(--line); border-top:5px solid var(--brand);
+  border-radius:0 0 10px 10px; padding:16px 16px 14px; margin:0 0 14px;
+  box-shadow:0 1px 2px rgba(16,32,50,.04);
+}
+.uni{font-weight:800;font-size:15px;letter-spacing:.2px;color:var(--brand);text-align:center}
+.college{font-size:12.5px;color:var(--muted);text-align:center;margin-top:2px}
+.rule{height:1px;background:var(--line);margin:11px 0}
+.exam-head h1{
+  font-family:"Amiri","Times New Roman",serif; font-size:23px; line-height:1.5;
+  text-align:center; margin:2px 0 10px; font-weight:700; letter-spacing:0;
+}
+.meta,.meta2{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center}
+.meta span,.meta2 span{
+  font-size:12px;color:var(--ink2);background:var(--soft);border:1px solid #dfe9f3;
+  border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+.meta2 span{background:#f4f1ea;border-color:#e6dfd0}
+.instr{
+  font-size:12.5px;color:var(--ink2);background:#fbfaf7;border:1px dashed var(--line);
+  border-radius:8px;padding:9px 11px;margin:12px 0 0;line-height:1.8;
+}
+.instr b{color:var(--ink)}
+
+/* ===== sticky status bar ===== */
+.bar{
+  position:sticky; top:0; z-index:40; background:rgba(246,245,241,.97);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+  margin:0 -12px 14px; padding:8px 12px 9px;
+}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2)}
+.timer{
+  font-variant-numeric:tabular-nums; font-weight:800; color:var(--brand);
+  background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:3px 9px; font-size:13.5px; letter-spacing:.5px;
+}
+.bar-row .sp{flex:1}
+.bar-row a{color:var(--brand2);text-decoration:none;font-weight:700}
+.track{height:7px;background:#e3e6ea;border-radius:99px;overflow:hidden;margin-top:7px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),#2e77b5);transition:width .25s}
+
+/* ===== sections ===== */
+.section{margin:22px 0 10px}
+.sec-head{
+  background:var(--brand); color:#fff; border-radius:9px; padding:10px 14px;
+  display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+}
+.sec-head .lbl{font-weight:800;font-size:15px}
+.sec-head .ttl{font-size:13px;opacity:.93;font-family:"Amiri",serif;font-size:15px}
+.sec-head .mk{flex-basis:100%;margin:2px 0 0;font-size:11.5px;background:rgba(255,255,255,.15);
+  color:#eef6ff;padding:3px 10px;border-radius:99px;white-space:nowrap;width:fit-content}
+
+/* ===== question card ===== */
+.q{
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:13px 13px 11px; margin:10px 0;
+}
+.qh{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.num{
+  min-width:27px;height:27px;border-radius:7px;background:var(--soft);color:var(--brand);
+  border:1px solid #dbe6f1; display:inline-flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums;
+}
+.ch{font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:99px;padding:1px 7px}
+.mk{flex:0 0 auto;margin-inline-start:auto;font-size:11px;color:var(--muted)}
+.qt{
+  font-family:"Amiri","Times New Roman",serif; font-size:18px; line-height:1.85;
+  color:var(--ink); margin:0 0 10px;
+}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;align-items:flex-start;gap:9px;width:100%;text-align:right;
+  background:#fcfcfb;border:1px solid var(--line);border-radius:8px;
+  padding:9px 11px;font-family:inherit;font-size:14.5px;color:var(--ink);
+  cursor:pointer;line-height:1.7;transition:background .12s,border-color .12s;
+}
+.opt:active{background:#f1f5f9}
+.opt .ltr{
+  flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);
+  background:#fff;display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:var(--brand);
+}
+.opt.sel{background:var(--soft);border-color:#9dc0dd;box-shadow:inset 0 0 0 1px #9dc0dd}
+.opt.sel .ltr{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tf-row{display:flex;gap:8px}
+.tf-row .opt{justify-content:center;font-weight:700}
+textarea{
+  width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:8px;
+  padding:10px 11px;font-family:"Amiri",serif;font-size:16.5px;line-height:1.8;color:var(--ink);
+  background:#fcfcfb;
+}
+textarea:focus{outline:none;border-color:#9dc0dd;box-shadow:0 0 0 3px #e8f1f9}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+/* ===== submit ===== */
+.submit-box{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:16px;margin:26px 0 10px;text-align:center;
+}
+.submit-box p{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.btn{
+  font-family:inherit;font-size:15.5px;font-weight:800;border:none;border-radius:9px;
+  padding:13px 30px;cursor:pointer;background:var(--brand);color:#fff;
+  box-shadow:0 2px 6px rgba(18,58,94,.22);min-height:48px;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid #b9cfe2;box-shadow:none}
+.btn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+
+/* ===== modal ===== */
+.modal{
+  position:fixed;inset:0;background:rgba(14,26,38,.45);z-index:90;
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal.on{display:flex}
+.modal-card{
+  background:#fff;border-radius:12px;max-width:420px;width:100%;padding:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,.25);
+}
+.modal-card h3{margin:0 0 8px;font-size:17px;font-family:"Amiri",serif}
+.modal-card p{margin:0 0 14px;font-size:13.5px;color:var(--ink2);line-height:1.8}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;padding:11px 12px;font-size:14px}
+
+/* ===== result ===== */
+.result{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:10px;padding:16px;margin:8px 0 18px}
+.result h2{font-family:"Amiri",serif;font-size:20px;margin:0 0 4px;text-align:center}
+.score-big{text-align:center;margin:10px 0 6px}
+.score-big .n{font-size:40px;font-weight:800;color:var(--brand);line-height:1;font-variant-numeric:tabular-nums}
+.score-big .d{font-size:14px;color:var(--muted);margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13px}
+.tbl th,.tbl td{border:1px solid var(--line2);padding:7px 9px;text-align:center}
+.tbl th{background:var(--soft);color:var(--brand);font-weight:700}
+.tbl td.l{text-align:right}
+.note{font-size:11.5px;color:var(--amber);background:var(--amberbg);border:1px solid #efe0bd;border-radius:8px;padding:9px 11px;margin-top:12px;line-height:1.8}
+
+/* ===== review ===== */
+.rev-head{display:flex;align-items:center;gap:9px;margin:22px 0 8px}
+.rev-head h2{font-family:"Amiri",serif;font-size:19px;margin:0}
+.q.ok{border-inline-start:4px solid var(--ok)}
+.q.no{border-inline-start:4px solid var(--no)}
+.q.part{border-inline-start:4px solid #b7861c}
+.tag{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;margin-inline-start:auto;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.tag.no{background:var(--nobg);color:var(--no)}
+.tag.part{background:var(--amberbg);color:var(--amber)}
+.ansbox{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px;font-size:13.5px;line-height:1.85}
+.ansbox .row{margin:3px 0}
+.ansbox .k{color:var(--muted);font-size:11.5px;font-weight:700}
+.ansbox .v.ok{color:var(--ok);font-weight:700}
+.ansbox .v.no{color:var(--no);font-weight:700}
+.exp{background:#fbfaf7;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;margin-top:8px;font-size:13px;line-height:1.85;color:var(--ink2)}
+.exp b{color:var(--brand)}
+.model{background:var(--soft);border:1px solid #dbe6f1;border-radius:8px;padding:10px 11px;margin-top:8px;font-size:13px;line-height:1.9}
+.model b{color:var(--brand);display:block;margin-bottom:3px}
+.kws{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.kw{font-size:11px;border-radius:99px;padding:2px 9px;border:1px solid var(--line);color:var(--muted);background:#fafafa}
+.kw.hit{background:var(--okbg);border-color:#bfe3c9;color:var(--ok);font-weight:700}
+.ua{font-family:"Amiri",serif;font-size:15.5px;color:var(--ink)}
+.foot{text-align:center;font-size:11.5px;color:var(--muted);margin:26px 0 0}
+
+/* ===== بطاقة المراجعة ===== */
+.rcard{
+  background:var(--card); border:1px solid var(--line); border-inline-start:5px solid #b7861c;
+  border-radius:10px; padding:13px 14px 12px; margin:0 0 14px;
+}
+.rc-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rc-head .rc-t{font-family:"Amiri",serif;font-size:19px;font-weight:700;color:var(--brand)}
+.rc-head .rc-s{font-size:11.5px;color:var(--muted)}
+.rc-list{margin:0;padding-inline-start:20px;font-size:13px;line-height:1.85}
+.rc-list li{margin:0 0 5px}
+.rc-list li b{color:var(--brand)}
+.rc-x{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.rc-x div{margin:0 0 4px}
+.rc-x b{color:var(--brand)}
+.exp.why{background:var(--nobg);border-color:#f0ccd6}
+.exp.why b{color:var(--no)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="exam-head">
+    <div class="uni">جامعة المنيا</div>
+    <div class="college">كلية التربية النوعية &nbsp;·&nbsp; قسم تكنولوجيا التعليم</div>
+    <div class="rule"></div>
+    <h1>امتحان مركّز في نقط الضعف — «مدخل إلى العلوم التربوية»</h1>
+    <div class="meta">
+      <span>المقرر: ٢١٠٧١١</span>
+      <span>الفرقة الأولى — جميع الشعب</span>
+      <span>الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧</span>
+    </div>
+    <div class="meta2">
+      <span>الزمن: ٤٥ دقيقة</span>
+      <span>الدرجة الكلية: ١٠٠</span>
+      <span>عدد الأسئلة: ٤٥</span>
+    </div>
+    <p class="instr">
+      <b>تعليمات:</b> الامتحان ده على اللي وقعتِ فيه في الكويز الأول بالظبط، مش على المنهج كله.
+      ٢٠ سؤال اختيار من متعدد + ٢٠ صح/خطأ، نصهم <b>فهم</b> (مواقف وتمييز بين مفهومين متشابهين)
+      ونصهم <b>حفظ</b> (الأعداد والعناصر والتصنيفات)، وقسم صغير ٥ أسئلة مقالية قصيرة.
+      اقرئي <b>بطاقة المراجعة</b> اللي تحت الأول، وبعدها ابدأي. مفيش تصحيح أثناء الحل؛ الدرجة والمراجعة بعد التسليم،
+      وفي المراجعة تفسير لكل سؤال: ليه الإجابة صح، وليه الإجابة اللي اخترتِيها غلط.
+    </p>
+  </header>
+
+
+  <section class="rcard">
+    <div class="rc-head">
+      <span class="rc-t">بطاقة المراجعة</span>
+      <span class="rc-s">الـ١٢ فخ اللي وقعتِ فيهم — دقيقتين قبل ما تبدأي</span>
+    </div>
+    <ol class="rc-list">
+      <li><b>أطراف العملية التربوية = ٣:</b> المربي، المتربي، الوسط.</li>
+      <li><b>معيار التفوق في الأساس المعرفي</b> = امتلاك المهارات وتوظيفها، مش حفظ المعلومات.</li>
+      <li><b>العموميات</b> = يشترك فيها غالبية المجتمع (اللغة/الزي/التقاليد). <b>الخصوصيات</b> = سلوك فئة أو مهنة. <b>البديلات</b> = أنماط جديدة قد تصبح عموميات.</li>
+      <li><b>التكاملي</b> = الخبرات تتكامل مع بعضها. <b>التتابعي</b> = بالترتيب وبعد التخرج.</li>
+      <li><b>التدريب:</b> تكميلي يستكمل قصور · علاجي يعالج ضعف ظاهر · تجديدي يمسك المستجدات · ورابع للأعمال الجديدة.</li>
+      <li><b>الكفاية</b> = الحد الأدنى المطلوب · <b>الكفاءة</b> = أعلى وأداء متميز · المهارة جزء من الكفاية فالكفاية أعم.</li>
+      <li><b>الغياب المتكرر</b> = ظاهرة · <b>إبلاغ ولي الأمر</b> = إجراء إداري · <b>العلاج التعليمي</b> = فني.</li>
+      <li><b>التأخر الدراسي المرضي</b> = يحتاج علاج طبي وصعب علاجه.</li>
+      <li><b>الاستعداد</b> = قدرة كامنة سابقة · <b>القدرة</b> = ما يستطيعه الفرد الآن.</li>
+      <li><b>ركائز التربية</b> = الرصيد الثقافي (الماضي) + الحاضر + المستقبل.</li>
+      <li><b>اختبارات تحديد التأخر الدراسي</b> = الذكاء + التحصيل + التكيف الشخصي والاجتماعي (مش الميول المهنية).</li>
+      <li><b>الأساس النفسي</b> = الدوافع والميول والفروق الفردية · <b>الأساس المعرفي</b> = المعرفة والمحتوى.</li>
+    </ol>
+    <div class="rc-x">
+      <div><b>التربية ضيق:</b> التعليم والمدرسة &nbsp;·&nbsp; <b>واسع:</b> كل العمليات في كل مراحل الحياة.</div>
+      <div><b>التعليم جزء من التربية والتربية غاية.</b></div>
+      <div><b>الأسس الأربعة:</b> فلسفي/عقدي، معرفي، اجتماعي وثقافي، نفسي.</div>
+      <div><b>مصادر المعرفة الخمسة:</b> الوحي، العقل، الحواس، الإخبار عن الغير، الحدس.</div>
+      <div><b>جوانب إعداد المعلم الخمسة:</b> شخصي، أكاديمي تخصصي، ثقافي، تربوي مهني، تخصصي اجتماعي.</div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="bar-row">
+      <span class="timer" id="timer">٠٠:٠٠</span>
+      <span id="answered">تم الحل ٠ من ١٠٠</span>
+      <span class="sp"></span>
+      <a href="#submitBox" id="goSubmit">إلى التسليم</a>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <div id="exam"></div>
+
+  <div class="submit-box" id="submitBox">
+    <p>راجعي إجاباتك قبل التسليم. لن يظهر التصحيح إلا بعد التسليم.</p>
+    <button class="btn" id="submitBtn">تسليم الامتحان</button>
+  </div>
+
+  <div id="result"></div>
+
+  <p class="foot">إعداد: حماكشا لشهد &nbsp;·&nbsp; ديسمبر ٢٠٢٦</p>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h3 id="mTitle">تأكيد التسليم</h3>
+    <p id="mBody"></p>
+    <div class="modal-actions">
+      <button class="btn" id="mYes">تأكيد التسليم</button>
+      <button class="btn ghost" id="mNo">رجوع للمراجعة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== السؤال الأول: صح أو خطأ — ٤٠ عبارة ===== */
+const TFQ = [ { "c": "حفظ", "a": false, "q": "تقوم العملية التربوية على طرفين فقط: المربي والمتربي.", "e": "تقوم على ثلاثة أطراف: المربي، والمتربي، والوسط الذي تتم فيه العملية التربوية.", "w": "الوسط هو الطرف الثالث، ومن غيره لا تكتمل العملية التربوية؛ فحذفه هو الفخ." }, { "c": "حفظ", "a": false, "q": "معيار التفوق في الأساس المعرفي هو حفظ المعلومات واسترجاعها في الاختبار.", "e": "المعيار هو امتلاك المهارات والقدرة على توظيفها في مواقف جديدة، لا حفظ المعلومات.", "w": "الحفظ هو اللي بيسقط في السؤال؛ الأساس المعرفي بيقيس التوظيف مش التخزين." }, { "c": "حفظ", "a": false, "q": "الخصوصيات في مكونات الثقافة أنماط سلوك تشترك فيها غالبية المجتمع.", "e": "اللي تشترك فيه الغالبية هو العموميات؛ والخصوصيات سلوك فئة أو مهنة معينة.", "w": "العموميات للغالبية (اللغة والزي والتقاليد)، والخصوصيات لفئة أو مهنة، والبديلات أنماط جديدة." }, { "c": "حفظ", "a": true, "q": "النظام التتابعي في إعداد المعلم يؤجل الإعداد المهني إلى ما بعد الحصول على الدرجة الجامعية الأولى.", "e": "التتابعي: تخرج أولًا ثم إعداد مهني بالترتيب، بخلاف التكاملي الذي يدمج الخبرات مع بعضها من البداية.", "w": "لو اعتبرتيها خطأ تكوني خلطتِ بينه وبين التكاملي؛ التكاملي دمج الخبرات، والتتابعي ترتيب بعد التخرج." }, { "c": "حفظ", "a": false, "q": "التدريب التجديدي أثناء الخدمة هدفه معالجة ضعف ظاهر في إحدى كفايات المعلم.", "e": "معالجة الضعف الظاهر هدف التدريب العلاجي؛ والتجديدي هدفه مسايرة المستجدات.", "w": "خدي بالك من التلاتة: تكميلي يستكمل قصور، علاجي يعالج ضعف ظاهر، تجديدي يمسك المستجدات." }, { "c": "حفظ", "a": true, "q": "الكفاية أعم وأشمل من المهارة، والمهارة جزء منها.", "e": "الكفاية مجموعة معارف ومهارات وإجراءات واتجاهات، فالمهارة جزء منها والكفاية أعم.", "w": "لو قلتِ خطأ يبقى اعتبرتِ المهارة أعم؛ والعكس هو الصح: الكفاية أعم والمهارة جزء." }, { "c": "حفظ", "a": true, "q": "التأخر الدراسي المرضي يرجع إلى أسباب صحية أو عقلية، ويحتاج علاجًا طبيًا، وغالبًا يكون علاجه صعبًا.", "e": "هذا وصف التأخر المرضي، ولهذا يُفرَّق بينه وبين غير المرضي الذي يُعالج تربويًا.", "w": "لو اعتبرتيها خطأ تكوني حوّلتِه للتأخر الطبيعي؛ والمرضي هو اللي بيحتاج طبيب وصعب علاجه." }, { "c": "حفظ", "a": false, "q": "الاستعداد هو ما يستطيعه الفرد الآن ويظهر في أدائه.", "e": "الاستعداد قدرة كامنة سابقة؛ والذي يُستطاع الآن ويظهر في الأداء هو القدرة.", "w": "الاستعداد سابق وكامن، والقدرة حالية وظاهرة؛ خلط الاتنين هو اللي بيوقّع في السؤال." }, { "c": "حفظ", "a": true, "q": "ركائز التربية ثلاث: الرصيد الثقافي والحاضر والمستقبل.", "e": "ركائز التربية: الرصيد الثقافي (الماضي) والحاضر والمستقبل.", "w": "لو قلتِ خطأ يبقى حسبتِها أربع؛ الركائز تلات بس: الماضي والحاضر والمستقبل." }, { "c": "حفظ", "a": false, "q": "من اختبارات تحديد التأخر الدراسي اختبارات الميول المهنية.", "e": "الاختبارات الثلاثة: الذكاء، والتحصيل، والتكيف الشخصي والاجتماعي.", "w": "الميول المهنية مش من التلاتة؛ التلاتة الذكاء والتحصيل والتكيف." }, { "c": "فهم", "a": false, "q": "معلمة تقول إن طالبتها «ضعيفة» لأنها لا تحفظ المعلومات، رغم أنها توظّف ما تعرفه في مواقف جديدة. حكمها يتفق مع معيار التفوق في الأساس المعرفي.", "e": "معيار التفوق في الأساس المعرفي هو امتلاك المهارات وتوظيفها، فطالبة توظّف معرفتها ليست ضعيفة بهذا المعيار.", "w": "لو وافقتيها يبقى المعيار عندك هو الحفظ؛ والمعيار الصح هو التوظيف." }, { "c": "فهم", "a": false, "q": "مدرسة تعقد تدريبًا لمعلميها على المستجدات التكنولوجية الحديثة؛ هذا تدريب علاجي.", "e": "التدريب على المستجدات هو التجديدي؛ والعلاجي مخصص لضعف ظاهر في كفاية.", "w": "مفيش ضعف ظاهر هنا، فيه مستجدات؛ إذًا تجديدي مش علاجي." }, { "c": "فهم", "a": true, "q": "مجتمع صار غالبية أفراده يلبسون زيًا كان مقصورًا على فئة قليلة؛ هذا يعني أن البديلات تحولت إلى عموميات.", "e": "البديلات أنماط جديدة، وإذا انتشرت بين الغالبية صارت عموميات.", "w": "لو قلتِ خطأ يبقى وقفتِ عند كونها بديلات؛ انتشارها بين الغالبية هو اللي بيحوّلها لعموميات." }, { "c": "فهم", "a": false, "q": "خريج كلية علوم يلتحق بعد تخرجه بدبلومة تربوية ليصبح معلمًا؛ هذا نظام تكاملي.", "e": "هذا تتابعي: الإعداد المهني جاء بعد الدرجة الجامعية الأولى.", "w": "التكاملي بيدمج الخبرات من أول يوم، والتتابعي بالترتيب بعد التخرج؛ الموقف ده تتابعي." }, { "c": "فهم", "a": true, "q": "رصد المعلم تكرار غياب طالب وتصنيفه بأنه «ظاهرة» خطوة صحيحة في المواجهة الإدارية.", "e": "الغياب المتكرر يُوصف بأنه ظاهرة، والمواجهة الإدارية تبدأ برصده وتسجيله بدقة.", "w": "لو قلتِ خطأ يبقى خلطتِ بين الظاهرة والإجراء؛ التصنيف ظاهرة، والإجراء هو اللي بعده." }, { "c": "فهم", "a": false, "q": "إبلاغ ولي الأمر بغياب ابنه في يوم الغياب يُعد علاجًا تعليميًا فنيًا.", "e": "إبلاغ ولي الأمر إجراء إداري؛ والعلاج الفني هو دراسة الحالة والإرشاد وتعديل الظروف.", "w": "الإبلاغ إداري، والفني دراسة حالة وإرشاد؛ الاتنين مواجهة للغياب بس بأدوات مختلفة." }, { "c": "فهم", "a": false, "q": "طالب سليم القدرات العقلية لكن درجاته منخفضة بسبب ظروف أسرية؛ هذا تأخر مرضي يحتاج علاجًا طبيًا.", "e": "السبب أسري وليس صحيًا أو عقليًا؛ فهو تأخر غير مرضي يُعالج بالوسائل التربوية.", "w": "المرضي سببه صحي أو عقلي؛ وهنا السبب أسري، فالعلاج تربوي مش طبي." }, { "c": "فهم", "a": true, "q": "منهج يراعي دوافع الطلاب وميولهم وفروقهم الفردية يكون قائمًا على الأساس النفسي.", "e": "الأساس النفسي هو الذي يهتم بالدوافع والميول والحاجات والفروق الفردية.", "w": "لو قلتِ خطأ يبقى نسبتِه لأساس تاني؛ الدوافع والميول والفروق = نفسي." }, { "c": "فهم", "a": false, "q": "مدرسة تعتمد خبرات منفصلة في إعداد معلميها دون ربط بعضها ببعض، وهذا يتفق مع النظام التكاملي.", "e": "التكاملي معناه أن تتكامل الخبرات مع بعضها؛ وفصلها يناقضه.", "w": "التكاملي = تكامل وربط الخبرات؛ والانفصال عكسه تمامًا." }, { "c": "فهم", "a": true, "q": "معلمة تقيس تفوق طالبها بعدد المعلومات المحفوظة وتغفل قدرته على استخدامها؛ هذا يخالف الأساس المعرفي.", "e": "الأساس المعرفي يقيس امتلاك المهارات وتوظيفها، لا كمية المحفوظ.", "w": "لو قلتِ خطأ يبقى الحفظ هو المعيار عندك؛ والمعيار الصح هو التوظيف." } ];
+/* ===== السؤال الثاني: اختيار من متعدد — ٤٠ سؤالًا ===== */
+const MCQ = [ { "c": "حفظ", "q": "كم عدد أطراف العملية التربوية؟", "o": [ "طرفان: المربي والمتربي", "ثلاثة: المربي والمتربي والوسط", "أربعة: المربي والمتربي والوسط والمنهج", "خمسة أطراف" ], "a": 1, "e": "الأطراف ثلاثة: المربي، والمتربي، والوسط الذي تتم فيه العملية.", "wx": [ "طرفان هو الفخ: الوسط طرف ثالث أساسي.", "", "المنهج وسيلة داخل العملية، مش طرفًا من أطرافها.", "خمسة عدد مبالغ فيه؛ الأطراف ثلاثة." ] }, { "c": "حفظ", "q": "ركائز التربية هي:", "o": [ "المربي والمتربي والوسط", "الرصيد الثقافي والحاضر والمستقبل", "الأسس الفلسفي والمعرفي والاجتماعي والنفسي", "الوحي والعقل والحواس والحدس" ], "a": 1, "e": "ركائز التربية: الرصيد الثقافي (الماضي) والحاضر والمستقبل.", "wx": [ "دي أطراف العملية التربوية مش الركائز.", "", "دي الأسس الأربعة للتربية.", "دي مصادر المعرفة." ] }, { "c": "حفظ", "q": "الاختبارات المستخدمة في تحديد التأخر الدراسي هي:", "o": [ "الذكاء والتحصيل والتكيف الشخصي والاجتماعي", "الذكاء والميول المهنية والتحصيل", "التحصيل والتكيف والميول المهنية", "القدرات والميول والذكاء" ], "a": 0, "e": "الثلاثة: الذكاء، والتحصيل، والتكيف الشخصي والاجتماعي.", "wx": [ "", "الميول المهنية مش من الاختبارات الثلاثة.", "نفس الغلط: الميول مش منهم.", "القدرات والميول مش بدل التحصيل والتكيف." ] }, { "c": "حفظ", "q": "عدد جوانب إعداد المعلم قبل الخدمة:", "o": [ "ثلاثة", "أربعة", "خمسة", "ستة" ], "a": 2, "e": "خمسة: شخصي، وأكاديمي تخصصي، وثقافي، وتربوي مهني، وتخصصي اجتماعي.", "wx": [ "ثلاثة أقل من العدد الصح.", "أربعة عدد الأسس مش الجوانب.", "", "ستة زيادة على العدد الصح." ] }, { "c": "حفظ", "q": "التدريب الذي يستكمل قصورًا في إعداد المعلم هو التدريب:", "o": [ "العلاجي", "التكميلي", "التجديدي", "تدريب الأعمال الجديدة" ], "a": 1, "e": "التكميلي يستكمل القصور، والعلاجي يعالج ضعفًا ظاهرًا، والتجديدي يمسك المستجدات.", "wx": [ "العلاجي لضعف ظاهر مش لقصور في الإعداد.", "", "التجديدي للمستجدات.", "تدريب الأعمال الجديدة للأعمال اللي لسه ما مارسها المعلم." ] }, { "c": "حفظ", "q": "التدريب الذي يعالج ضعفًا ظاهرًا في إحدى كفايات المعلم هو:", "o": [ "التكميلي", "التجديدي", "العلاجي", "تدريب الأعمال الجديدة" ], "a": 2, "e": "العلاجي هو المخصص لعلاج ضعف ظاهر في الكفايات.", "wx": [ "التكميلي يستكمل قصورًا.", "التجديدي للمستجدات.", "", "تدريب الأعمال الجديدة مختلف: لأعمال جديدة." ] }, { "c": "حفظ", "q": "الكفاءة تعني:", "o": [ "الحد الأدنى المطلوب من الأداء", "تحقيق الحد الأعلى وأداء متميز", "مجموعة المهارات فقط", "الاستعداد الكامن للتعلم" ], "a": 1, "e": "الكفاية = الحد الأدنى المطلوب، والكفاءة = الحد الأعلى والأداء المتميز.", "wx": [ "ده تعريف الكفاية.", "", "المهارة جزء من الكفاية، مش تعريف الكفاءة.", "ده تعريف الاستعداد." ] }, { "c": "حفظ", "q": "الأساس النفسي للتربية يقوم على:", "o": [ "المعرفة والمحتوى", "الدوافع والميول والفروق الفردية", "الرصيد الثقافي والمستقبل", "الوحي والعقل والحدس" ], "a": 1, "e": "الأساس النفسي يهتم بالدوافع والميول والحاجات والفروق الفردية.", "wx": [ "ده الأساس المعرفي.", "", "ده ركائز التربية.", "ده مصادر المعرفة." ] }, { "c": "حفظ", "q": "الأساس المعرفي للتربية يقوم على:", "o": [ "المعرفة والمحتوى", "الدوافع والميول", "الرصيد الثقافي", "التكيف الاجتماعي" ], "a": 0, "e": "الأساس المعرفي = المعرفة والمحتوى، ومعيار التفوق فيه امتلاك المهارات وتوظيفها.", "wx": [ "", "الدوافع والميول = الأساس النفسي.", "الرصيد الثقافي من ركائز التربية.", "التكيف الاجتماعي من اختبارات التأخر الدراسي." ] }, { "c": "حفظ", "q": "من مصادر المعرفة الخمسة عند التربويين:", "o": [ "الميول المهنية", "الإخبار عن الغير", "الفروق الفردية", "التكيف الشخصي" ], "a": 1, "e": "المصادر الخمسة: الوحي، والعقل، والحواس، والإخبار عن الغير، والحدس.", "wx": [ "الميول المهنية من مجال آخر تمامًا.", "", "الفروق الفردية من الأساس النفسي.", "التكيف الشخصي من اختبارات التأخر الدراسي." ] }, { "c": "فهم", "q": "لاحظت مدرسة ضعفًا واضحًا في أداء معلميها في استخدام السبورة التفاعلية، فعقدت لهم تدريبًا. نوع التدريب:", "o": [ "تكميلي", "علاجي", "تجديدي", "تدريب الأعمال الجديدة" ], "a": 1, "e": "وجود ضعف ظاهر في كفاية يجعل التدريب علاجيًا.", "wx": [ "التكميلي يستكمل قصورًا في الإعداد.", "", "التجديدي للمستجدات مش لعلاج ضعف.", "الأعمال الجديدة لأعمال لم يمارسها المعلم." ] }, { "c": "فهم", "q": "أُسند إلى معلم أعمال إدارية لم يمارسها من قبل، فعُقد له تدريب مخصص لها. نوع التدريب:", "o": [ "تكميلي", "علاجي", "تجديدي", "تدريب الأعمال الجديدة" ], "a": 3, "e": "النوع الرابع من أنواع التدريب مخصص للأعمال الجديدة التي لم يمارسها المعلم.", "wx": [ "التكميلي يستكمل قصورًا في الإعداد.", "العلاجي لضعف ظاهر.", "التجديدي للمستجدات العلمية.", "" ] }, { "c": "فهم", "q": "معلمة تريد نقل طلابها من حفظ المحتوى إلى توظيف المهارات في مواقف جديدة. هذا التعديل يعالج الأساس:", "o": [ "النفسي", "المعرفي", "الاجتماعي والثقافي", "العقدي" ], "a": 1, "e": "معيار التفوق في الأساس المعرفي هو امتلاك المهارات وتوظيفها، لا الحفظ.", "wx": [ "النفسي للدوافع والميول.", "", "الاجتماعي والثقافي يربط التربية بالمجتمع.", "العقدي يحدد الإطار المرجعي للقيم." ] }, { "c": "فهم", "q": "منهج لا يراعي ميول الطلاب ولا فروقهم الفردية؛ أهمل الأساس:", "o": [ "المعرفي", "النفسي", "العقدي", "الاجتماعي" ], "a": 1, "e": "الميول والفروق الفردية من الأساس النفسي.", "wx": [ "المعرفي يخص المعرفة والمحتوى.", "", "العقدي يخص الإطار المرجعي.", "الاجتماعي يخص المجتمع والثقافة." ] }, { "c": "فهم", "q": "مجتمع له زي خاص لمهنة التمريض، ولبس مختلف لعامة الناس. هذا الزي المهني يُصنَّف ضمن:", "o": [ "العموميات", "الخصوصيات", "البديلات", "الركائز" ], "a": 1, "e": "الخصوصيات سلوك فئة أو مهنة معينة.", "wx": [ "العموميات هي ما تشترك فيه الغالبية.", "", "البديلات أنماط جديدة متغيرة.", "الركائز مفهوم تاني خالص: الماضي والحاضر والمستقبل." ] }, { "c": "فهم", "q": "طالب قدراته العقلية سليمة، لكن لديه مشكلة صحية مزمنة أثّرت على تحصيله. حكمك:", "o": [ "تأخر غير مرضي يُعالج تربويًا", "تأخر مرضي يحتاج علاجًا طبيًا", "ليس تأخرًا دراسيًا", "تأخر بسبب الميول المهنية" ], "a": 1, "e": "التأخر المرضي يرجع لأسباب صحية أو عقلية ويحتاج علاجًا طبيًا.", "wx": [ "غير المرضي سببه ظروف خارجية كالأسرية أو ضعف الدافعية، مش صحي.", "", "في فرق واضح في التحصيل سببه الصحة.", "الميول المهنية مش سبب للتأخر الدراسي هنا." ] }, { "c": "فهم", "q": "مدرسة رصدت تكرار غياب طالب، فبدأت معه دراسة حالة وإرشادًا وتهيئة للظروف. هذا:", "o": [ "إجراء إداري", "مواجهة فنية", "تسجيل ظاهرة فقط", "تدريب تجديدي" ], "a": 1, "e": "دراسة الحالة والإرشاد وتهيئة الظروف = مواجهة فنية، أما التسجيل والإبلاغ فإجراء إداري.", "wx": [ "الإداري هو التسجيل الدقيق والإبلاغ.", "", "تسجيل الظاهرة خطوة أولى، لكن اللي اتعمل بعدها فني.", "التدريب التجديدي للمعلمين لا لعلاج الغياب." ] }, { "c": "فهم", "q": "معلمة تقول عن طالب ضعيف الأداء الآن: «هو ما عندوش استعداد». الخطأ في حكمها أنها خلطت بين:", "o": [ "الاستعداد والقدرة", "الكفاية والكفاءة", "العموميات والخصوصيات", "التكاملي والتتابعي" ], "a": 0, "e": "الاستعداد قدرة كامنة سابقة، والقدرة ما يستطيعه الفرد الآن؛ ضعف الأداء الحالي لا ينفي الاستعداد.", "wx": [ "", "الكفاية والكفاءة في إعداد المعلم.", "العموميات والخصوصيات في الثقافة.", "التكاملي والتتابعي في أنظمة الإعداد." ] }, { "c": "فهم", "q": "برنامج يدمج الإعداد التخصصي والمهني والثقافي من السنة الأولى. هذا النظام:", "o": [ "تتابعي", "تكاملي", "تدريب أثناء الخدمة", "تدريب علاجي" ], "a": 1, "e": "التكاملي يدمج الخبرات مع بعضها من البداية، والتتابعي يؤجل المهني بعد التخرج.", "wx": [ "التتابعي بعد التخرج.", "", "أثناء الخدمة بعد التعيين، والبرنامج ده قبل الخدمة.", "العلاجي نوع تدريب أثناء الخدمة." ] }, { "c": "فهم", "q": "معلم يشرح المحتوى جيدًا لكنه لا يهتم بقدرة الطالب على توظيفه. أي معيار يخالفه؟", "o": [ "معيار التفوق في الأساس المعرفي", "ركائز التربية", "أطراف العملية التربوية", "مصادر المعرفة" ], "a": 0, "e": "الأساس المعرفي معيار تفوقه امتلاك المهارات وتوظيفها.", "wx": [ "", "الركائز تخص الماضي والحاضر والمستقبل.", "الأطراف تخص المربي والمتربي والوسط.", "المصادر تخص الوحي والعقل والحواس والإخبار والحدس." ] } ];
+/* ===== السؤال الثالث: أسئلة مقالية — ٢٠ سؤالًا ===== */
+/* keys: t = صيغ الكلمة المفتاحية، w = وزنها في التقدير */
+const ESQ = [ { "c": "فهم", "q": "اذكري أطراف العملية التربوية الثلاثة، ودور كل طرف منها.", "model": "الأطراف ثلاثة: المربي، وهو القائم على توجيه العملية وإعداد المتربي. والمتربي، وهو محور العملية ومحل التغيير المنشود. والوسط الذي تتم فيه العملية، وهو البيئة المادية والاجتماعية والنفسية التي يجري فيها التفاعل التربوي وتؤثر في نتائجه.", "keys": [ { "t": [ "المربي" ], "w": 2 }, { "t": [ "المتربي" ], "w": 2 }, { "t": [ "الوسط", "البيئة" ], "w": 2 }, { "t": [ "ثلاث", "ثلاثة" ], "w": 1 } ] }, { "c": "فهم", "q": "فرّقي بين الكفاية والكفاءة والمهارة.", "model": "الكفاية: مجموعة معارف ومهارات وإجراءات واتجاهات يحتاجها المعلم للقيام بعمله بأقل جهد ووقت وتكلفة، وتحقق الحد الأدنى المطلوب. والكفاءة: تحقيق الحد الأعلى وأداء متميز. والمهارة جزء من الكفاية، والكفاية أعم وأشمل منها.", "keys": [ { "t": [ "الحد", "الأدنى" ], "w": 2 }, { "t": [ "الحد", "الأعلى" ], "w": 2 }, { "t": [ "أعم", "أشمل" ], "w": 1 }, { "t": [ "جزء" ], "w": 1 }, { "t": [ "معارف", "مهارات", "اتجاهات" ], "w": 1 } ] }, { "c": "فهم", "q": "فرّقي بين التدريب التكميلي والعلاجي والتجديدي أثناء الخدمة، مع مثال لكل نوع.", "model": "التكميلي يستكمل قصورًا في إعداد المعلم، مثل تدريب معلم على مهارة لم يدرسها في كليته. والعلاجي يعالج ضعفًا ظاهرًا في إحدى كفاياته، مثل ضعف واضح في إدارة الصف. والتجديدي يمسك المستجدات العلمية والتكنولوجية، مثل تدريب على تطبيقات الذكاء الاصطناعي في التعليم. وهناك نوع رابع مخصص للأعمال الجديدة.", "keys": [ { "t": [ "تكميلي" ], "w": 2 }, { "t": [ "علاجي" ], "w": 2 }, { "t": [ "تجديدي" ], "w": 2 }, { "t": [ "قصور" ], "w": 1 }, { "t": [ "مستجدات" ], "w": 1 } ] }, { "c": "حفظ", "q": "اذكري ركائز التربية الثلاث، والاختبارات الثلاثة المستخدمة في تحديد التأخر الدراسي.", "model": "ركائز التربية: الرصيد الثقافي (الماضي)، والحاضر، والمستقبل. واختبارات تحديد التأخر الدراسي: اختبارات الذكاء، واختبارات التحصيل، واختبارات التكيف الشخصي والاجتماعي.", "keys": [ { "t": [ "الرصيد", "الثقافي" ], "w": 1 }, { "t": [ "الحاضر" ], "w": 1 }, { "t": [ "المستقبل" ], "w": 1 }, { "t": [ "الذكاء" ], "w": 1 }, { "t": [ "التحصيل" ], "w": 1 }, { "t": [ "التكيف" ], "w": 1 } ] }, { "c": "حفظ", "q": "فرّقي بين التربية بمعناها الضيق والواسع، وبيّني علاقة التعليم بالتربية.", "model": "التربية الضيقة: كل ما يتصل بالتعليم والمدرسة ونقل المعلومات والمعارف. والواسعة: جميع العمليات الاجتماعية والفردية التي يمر بها الإنسان في جميع مراحل حياته، وتشمل كل ما يساعد على تشكيل عقله وخلقه وجسمه. والتعليم جزء من التربية ووسيلة من وسائلها، والتربية غاية، والعكس غير صحيح.", "keys": [ { "t": [ "الضيق", "المدرسة" ], "w": 2 }, { "t": [ "الواسع", "مراحل" ], "w": 2 }, { "t": [ "جزء" ], "w": 1 }, { "t": [ "غاية" ], "w": 1 }, { "t": [ "وسيلة" ], "w": 1 } ] } ];
+/* ================= المحرّك ================= */
+const SECTIONS = [
+  {id:"tf",  label:"السؤال الأول",  title:"ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخطأ", marks:2, items:TFQ, kind:"tf"},
+  {id:"mcq", label:"السؤال الثاني", title:"اختر الإجابة الصحيحة من بين البدائل", marks:2, items:MCQ, kind:"mcq"},
+  {id:"es",  label:"السؤال الثالث", title:"أجب عن الأسئلة المقالية القصيرة الآتية", marks:4, items:ESQ, kind:"es"}
+];
+const LETTERS = ["أ","ب","ج","د"];
+const TOTAL_Q = SECTIONS.reduce((n,s)=>n+s.items.length,0);
+const TOTAL_M = SECTIONS.reduce((n,s)=>n+s.marks*s.items.length,0);
+const STORE = "edu-quiz-weak-v1";
+const state = {ans:{}, submitted:false, t0:Date.now(), restored:false};
+
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const marksText = n => n===1 ? "درجة واحدة" : n===2 ? "درجتان" : ar(n)+" درجات";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- تطبيع النص العربي ---------- */
+function norm(s){
+  return String(s)
+    .replace(/[\u0610-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+}
+function stem(w){
+  let x = w.replace(/^(وال|بال|كال|فال|ولل|لل|ال)/,"");
+  x = x.replace(/(هما|هم|هن|كما|كم|كن|ها|ات|ون|ين|ان|ه)$/,"");
+  return x;
+}
+function stems(s){
+  return norm(s).split(" ").filter(Boolean).map(stem).filter(w=>w.length>=2);
+}
+function hit(key, ansStems){
+  return key.t.some(alt=>{
+    const ks = stems(alt);
+    if(!ks.length) return false;
+    return ks.every(kw => ansStems.some(a=>{
+      if(a === kw) return true;
+      if(kw.length>=3 && a.length>=3 && (a.startsWith(kw) || kw.startsWith(a))) return true;
+      if(kw.length>=4 && a.includes(kw)) return true;
+      if(a.length>=4 && kw.includes(a)) return true;
+      return false;
+    }));
+  });
+}
+function gradeEssay(item, text){
+  const ansStems = stems(text||"");
+  const totalW = item.keys.reduce((n,k)=>n+k.w,0);
+  let got = 0; const hits = [];
+  item.keys.forEach(k=>{ const h = hit(k,ansStems); if(h) got += k.w; hits.push(h); });
+  let sc = totalW ? (got/totalW)*4 : 0;
+  const words = norm(text||"").split(" ").filter(Boolean).length;
+  if(words > 0 && words < 12) sc = Math.min(sc, 2);   // إجابة شديدة الاختصار لا تنال الدرجة الكاملة
+  sc = Math.round(sc*2)/2;
+  if(sc > 4) sc = 4;
+  if((text||"").trim().length < 12 && got === 0) sc = 0;
+  return {score:sc, hits};
+}
+
+/* ---------- بناء الامتحان ---------- */
+const examEl = document.getElementById("exam");
+
+function buildExam(){
+  let html = "";
+  SECTIONS.forEach(sec=>{
+    html += `<div class="section">
+      <div class="sec-head">
+        <span class="lbl">${sec.label}</span>
+        <span class="ttl">${sec.title}</span>
+        <span class="mk">${ar(sec.items.length)} سؤالًا · لكل سؤال ${marksText(sec.marks)} · المجموع ${ar(sec.marks*sec.items.length)} درجة</span>
+      </div>`;
+    sec.items.forEach((item,i)=>{
+      const key = sec.id+":"+i;
+      html += `<div class="q" id="q-${sec.id}-${i}">
+        <div class="qh"><span class="num">${ar(i+1)}</span><span class="ch">${item.c}</span><span class="mk">${marksText(sec.marks)}</span></div>
+        <div class="qt">${esc(item.q)}</div>`;
+      if(sec.kind==="tf"){
+        html += `<div class="tf-row" data-key="${key}" data-kind="tf">
+          <button class="opt" data-v="1"><span class="ltr">✓</span> صح</button>
+          <button class="opt" data-v="0"><span class="ltr">✗</span> خطأ</button>
+        </div>`;
+      } else if(sec.kind==="mcq"){
+        html += `<div class="opts" data-key="${key}" data-kind="mcq">` +
+          item.o.map((o,j)=>`<button class="opt" data-v="${j}"><span class="ltr">${LETTERS[j]}</span><span>${esc(o)}</span></button>`).join("") +
+          `</div>`;
+      } else {
+        html += `<textarea data-key="${key}" data-kind="es" placeholder="اكتبي إجابتك هنا…"></textarea>
+          <div class="hint">تُقدَّر الإجابة بالمعنى لا بالحرف؛ وستظهر لك الإجابة النموذجية بعد التسليم.</div>`;
+      }
+      html += `</div>`;
+    });
+    html += `</div>`;
+  });
+  examEl.innerHTML = html;
+  wire();
+  restore();
+  updateProgress();
+}
+
+function wire(){
+  examEl.querySelectorAll(".opts, .tf-row").forEach(group=>{
+    const key = group.dataset.key;
+    group.querySelectorAll(".opt").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        if(state.submitted) return;
+        group.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+        btn.classList.add("sel");
+        state.ans[key] = Number(btn.dataset.v);
+        updateProgress(); save();
+      });
+    });
+  });
+  examEl.querySelectorAll("textarea").forEach(t=>{
+    t.addEventListener("input", ()=>{ state.ans[t.dataset.key] = t.value; updateProgress(); save(); });
+  });
+}
+
+function countAnswered(){
+  let n = 0;
+  SECTIONS.forEach(sec=>{
+    sec.items.forEach((item,i)=>{
+      const v = state.ans[sec.id+":"+i];
+      if(sec.kind==="es"){ if(typeof v==="string" && v.trim().length>0) n++; }
+      else if(typeof v==="number") n++;
+    });
+  });
+  return n;
+}
+function updateProgress(){
+  const n = countAnswered();
+  document.getElementById("answered").textContent =
+    "تم الحل " + ar(n) + " من " + ar(TOTAL_Q) + (state.restored ? " (استُرجعت إجاباتك المحفوظة)" : "");
+  document.getElementById("fill").style.width = (n/TOTAL_Q*100).toFixed(1) + "%";
+}
+
+/* ---------- الحفظ والاسترجاع ---------- */
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify({ans:state.ans, t0:state.t0})); }catch(e){}
+}
+function restore(){
+  try{
+    const raw = localStorage.getItem(STORE); if(!raw) return;
+    const d = JSON.parse(raw);
+    if(!d || !d.ans || !Object.keys(d.ans).length) return;
+    state.ans = d.ans; state.t0 = d.t0 || Date.now(); state.restored = true;
+    Object.keys(state.ans).forEach(key=>{
+      const v = state.ans[key];
+      if(typeof v === "number"){
+        const group = examEl.querySelector(`[data-key="${key}"]`);
+        if(group){ const b = group.querySelector(`.opt[data-v="${v}"]`); if(b) b.classList.add("sel"); }
+      } else if(typeof v === "string"){
+        const ta = examEl.querySelector(`textarea[data-key="${key}"]`);
+        if(ta) ta.value = v;
+      }
+    });
+  }catch(e){}
+}
+
+/* ---------- المؤقّت ---------- */
+function fmt(sec){
+  const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+  const two = x=>String(x).padStart(2,"0");
+  return (h>0 ? ar(h)+":" : "") + ar(two(m)) + ":" + ar(two(s));
+}
+setInterval(()=>{
+  if(state.submitted) return;
+  document.getElementById("timer").textContent = fmt(Math.floor((Date.now()-state.t0)/1000));
+}, 1000);
+
+/* ---------- التسليم ---------- */
+const modal = document.getElementById("modal");
+document.getElementById("submitBtn").addEventListener("click", askSubmit);
+document.getElementById("mNo").addEventListener("click", ()=>modal.classList.remove("on"));
+document.getElementById("mYes").addEventListener("click", ()=>{ modal.classList.remove("on"); doSubmit(); });
+
+function askSubmit(){
+  if(state.submitted) return;
+  const blanks = TOTAL_Q - countAnswered();
+  if(blanks > 0){
+    const objLeft = (()=>{
+      let n=0; SECTIONS.forEach(s=>{ if(s.kind==="es") return; s.items.forEach((it,i)=>{ if(typeof state.ans[s.id+":"+i]!=="number") n++; }); }); return n;
+    })();
+    document.getElementById("mTitle").textContent = "تأكيد التسليم";
+    document.getElementById("mBody").innerHTML =
+      `لم تُجيبي عن <b>${ar(blanks)}</b> سؤالًا من ${ar(TOTAL_Q)}` +
+      (objLeft ? ` (منها ${ar(objLeft)} سؤالًا موضوعيًا سيُحسب خطأً)` : "") +
+      `. هل تريدين التسليم الآن؟`;
+    modal.classList.add("on");
+    return;
+  }
+  doSubmit();
+}
+
+function doSubmit(){
+  state.submitted = true;
+  const elapsed = Math.floor((Date.now()-state.t0)/1000);
+  let total = 0; const perSec = [];
+  SECTIONS.forEach(sec=>{
+    let s = 0;
+    sec.items.forEach((item,i)=>{
+      const key = sec.id+":"+i, v = state.ans[key];
+      if(sec.kind==="es"){
+        const g = gradeEssay(item, typeof v==="string" ? v : "");
+        s += g.score;
+      } else {
+        const ok = (typeof v === "number") && v === (sec.kind==="tf" ? (item.a?1:0) : item.a);
+        if(ok) s += sec.marks;
+      }
+    });
+    total += s;
+    perSec.push({sec, score:s, max: sec.marks*sec.items.length});
+  });
+  showResult(total, perSec, elapsed);
+  showReview();
+  document.getElementById("submitBtn").disabled = true;
+  document.getElementById("submitBtn").textContent = "تم التسليم";
+  examEl.querySelectorAll("textarea").forEach(t=>{ t.readOnly = true; });
+  document.getElementById("goSubmit").textContent = "إلى النتيجة";
+  document.getElementById("answered").textContent = "تم التسليم · أُجيب عن " + ar(countAnswered()) + " من " + ar(TOTAL_Q);
+  try{ localStorage.removeItem(STORE); }catch(e){}
+  const res = document.getElementById("result");
+  examEl.parentNode.insertBefore(res, examEl);
+  res.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function showResult(total, perSec, elapsed){
+  const pct = Math.round(total/TOTAL_M*1000)/10;
+  const rows = perSec.map(r=>`<tr>
+      <td class="l">${r.sec.label}: ${r.sec.title.replace(/^(ضع|اختر|أجب)/, m=>m)}</td>
+      <td>${ar(r.sec.items.length)}</td>
+      <td><b>${ar(r.score)}</b></td>
+      <td>${ar(r.max)}</td>
+    </tr>`).join("");
+  document.getElementById("result").innerHTML = `
+    <div class="result">
+      <h2>نتيجة الامتحان</h2>
+      <div class="score-big">
+        <div class="n">${ar(total % 1 ? total.toFixed(1) : total)}</div>
+        <div class="d">من ${ar(TOTAL_M)} درجة &nbsp;·&nbsp; النسبة ${ar(pct%1===0?pct:pct.toFixed(1))}٪ &nbsp;·&nbsp; الزمن المستغرق ${fmt(elapsed)}</div>
+      </div>
+      <table class="tbl">
+        <tr><th>السؤال</th><th>عدد الأسئلة</th><th>درجتك</th><th>الدرجة</th></tr>
+        ${rows}
+      </table>
+      <div class="note">
+        الأسئلة الموضوعية (صح/خطأ والاختيار من متعدد) تُصحَّح تصحيحًا آليًا كاملًا.
+        أما الأسئلة المقالية فتُقدَّر تقديرًا تقريبيًا بالكلمات المفتاحية والمعنى، وليست تصحيحًا بشريًا؛
+        راجعي الإجابة النموذجية المعروضة مع كل سؤال مقالي واحسبي لنفسك ما ترينه مستحقًا.
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="btn ghost" id="again">إعادة الامتحان من جديد</button>
+      </div>
+    </div>`;
+  document.getElementById("again").addEventListener("click", ()=>{
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    location.reload();
+  });
+}
+
+function showReview(){
+  SECTIONS.forEach(sec=>{
+    sec.items.forEach((item,i)=>{
+      const key = sec.id+":"+i, v = state.ans[key];
+      const card = document.getElementById(`q-${sec.id}-${i}`);
+      let cls = "part", tag = "", body = "";
+      if(sec.kind==="es"){
+        const g = gradeEssay(item, typeof v==="string" ? v : "");
+        cls = g.score >= 3 ? "ok" : (g.score > 0 ? "part" : "no");
+        tag = `تقدير: ${ar(g.score)} من ٤`;
+        const chips = item.keys.map((k,ki)=>
+          `<span class="kw ${g.hits[ki]?"hit":""}">${esc(k.t[0])}</span>`).join("");
+        body = `<div class="ansbox">
+          <div class="row"><span class="k">إجابتك:</span><div class="ua">${v && v.trim() ? esc(v) : "— لم تُجيب —"}</div></div>
+          <div class="row" style="margin-top:6px"><span class="k">الكلمات المفتاحية التي ظهرت في إجابتك:</span></div>
+          <div class="kws">${chips}</div>
+          <div class="model"><b>الإجابة النموذجية</b>${esc(item.model)}</div>
+        </div>`;
+      } else {
+        const correct = sec.kind==="tf" ? (item.a?1:0) : item.a;
+        const ok = typeof v === "number" && v === correct;
+        cls = ok ? "ok" : "no";
+        tag = ok ? "صحيحة" : "خطأ";
+        const label = x => sec.kind==="tf" ? (x===1?"صح":"خطأ") : `${LETTERS[x]}) ${item.o[x]}`;
+        let why = "";
+        if(!ok && typeof v === "number"){
+          const wtxt = sec.kind==="tf" ? item.w : (item.wx ? item.wx[v] : "");
+          if(wtxt) why = `<div class="exp why"><b>ليه إجابتك (${esc(label(v))}) غلط:</b> ${esc(wtxt)}</div>`;
+        }
+        body = `<div class="ansbox">
+          <div class="row"><span class="k">إجابتك:</span> <span class="v ${ok?"ok":"no"}">${typeof v==="number"?esc(label(v)):"— لم تُجب —"}</span></div>
+          <div class="row"><span class="k">الإجابة الصحيحة:</span> <span class="v ok">${esc(label(correct))}</span></div>
+          <div class="exp"><b>ليه الإجابة صح:</b> ${esc(item.e)}</div>
+          ${why}
+        </div>`;
+      }
+      card.classList.add(cls);
+      const tagEl = document.createElement("span");
+      tagEl.className = "tag " + cls; tagEl.textContent = tag;
+      card.querySelector(".qh").appendChild(tagEl);
+      card.insertAdjacentHTML("beforeend", body);
+    });
+  });
+}
+
+/* ---------- تشغيل ---------- */
+document.getElementById("goSubmit").addEventListener("click", e=>{
+  e.preventDefault();
+  document.getElementById("submitBox").scrollIntoView({behavior:"smooth", block:"center"});
+});
+buildExam();
+document.getElementById("timer").textContent = fmt(0);
+</script>
+</body>
+</html>
+
