@@ -586,7 +586,8 @@ function showReview(){
         let why = "";
         if(!ok && typeof v === "number"){
           const wtxt = sec.kind==="tf" ? item.w : (item.wx ? item.wx[v] : "");
-          if(wtxt) why = `<div class="exp why"><b>ليه إجابتك (${esc(label(v))}) غلط:</b> ${esc(wtxt)}</div>`;
+          const wlbl = sec.kind==="tf" ? label(v) : LETTERS[v];
+          if(wtxt) why = `<div class="exp why"><b>ليه إجابتك (${esc(wlbl)}) غلط:</b> ${esc(wtxt)}</div>`;
         }
         body = `<div class="ansbox">
           <div class="row"><span class="k">إجابتك:</span> <span class="v ${ok?"ok":"no"}">${typeof v==="number"?esc(label(v)):"— لم تُجب —"}</span></div>
@@ -614,4 +615,3 @@ document.getElementById("timer").textContent = fmt(0);
 </script>
 </body>
 </html>
-
